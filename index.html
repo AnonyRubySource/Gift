@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kainat's Magical Universe 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --pink: #e7b5ff;
+    --purple: #a875ed;
+    --deep: #090719;
+    --glass: rgba(164, 125, 219, .12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 85%, #282052 0%, transparent 55%),
+        linear-gradient(180deg, #080716, #17132e 65%, #211d3d);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+/* BACKGROUND */
+
+#sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+        text-shadow: 0 0 15px white;
+    }
+}
+
+.moon {
+    position: fixed;
+    top: 65px;
+    right: 12%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff0ca;
+    box-shadow: 0 0 35px #fff0ca, 0 0 100px #b69aff;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    top: -12px;
+    left: 22px;
+    border-radius: 50%;
+    background: #100e27;
+}
+
+/* MOUNTAINS */
+
+.mountains {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 210px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 180px solid transparent;
+    border-right: 180px solid transparent;
+    border-bottom: 190px solid #252b55;
+}
+
+.mountain::after {
+    content: "";
+    position: absolute;
+    top: 38px;
+    left: -48px;
+    width: 0;
+    height: 0;
+    border-left: 48px solid transparent;
+    border-right: 48px solid transparent;
+    border-bottom: 52px solid #b7b7e5;
+}
+
+.m1 { left: -100px; }
+.m2 { left: 20%; border-bottom-color: #30365f; }
+.m3 { right: 12%; border-bottom-color: #202747; }
+.m4 { right: -130px; border-bottom-color: #33305e; }
+
+/* HEADER */
+
+header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 65px 15px 20px;
+}
+
+.top-label {
+    color: #c8a7ff;
+    letter-spacing: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin-top: 15px;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(52px, 10vw, 90px);
+    color: #e6c0ff;
+    text-shadow: 0 0 20px #a46aff, 0 0 50px #743bd2;
+}
+
+.subtitle {
+    color: #d2c6e9;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.main-name {
+    margin-top: 20px;
+    font-size: clamp(35px, 7vw, 52px);
+    letter-spacing: 9px;
+    color: #edc9ff;
+    text-shadow: 0 0 15px #a96aff, 0 0 35px #a96aff;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+.intro {
+    margin-top: 15px;
+    color: #e4d5f5;
+    font-size: 14px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 390px;
+    margin: 25px auto;
+    padding: 15px;
+    border: 1px solid rgba(210, 170, 255, .35);
+    border-radius: 18px;
+    background: rgba(112, 75, 160, .18);
+    backdrop-filter: blur(15px);
+}
+
+.song-info {
+    text-align: left;
+    min-width: 0;
+}
+
+.song-info strong {
+    display: block;
+    color: #edceff;
+    font-size: 14px;
+}
+
+.song-info small {
+    color: #c6b3e2;
+    font-size: 11px;
+}
+
+.music-btn {
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #c68bff, #8053c6);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#musicStatus {
+    font-size: 10px;
+    color: #d5baff;
+    text-align: center;
+    margin-top: 5px;
+}
+
+#youtubePlayer {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: .01;
+    pointer-events: none;
+    bottom: 0;
+    left: 0;
+}
+
+/* MAIN CONTENT */
+
+main {
+    position: relative;
+    z-index: 3;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 20px 80px;
+}
+
+.section-heading {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #e7c7ff;
+    margin: 25px 0 10px;
+}
+
+.section-description {
+    text-align: center;
+    color: #c9b9df;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* CLICKABLE CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    min-height: 155px;
+    padding: 24px 15px;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid rgba(208, 166, 255, .24);
+    background: linear-gradient(145deg, rgba(158, 110, 210, .20), rgba(53, 38, 89, .30));
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #d6a8ff;
+    box-shadow: 0 0 30px rgba(166, 106, 255, .25);
+}
+
+.card-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    color: #f0d8ff;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.card p {
+    color: #c8b8df;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* INDIVIDUAL SECTIONS */
+
+.page {
+    display: none;
+    animation: fadeIn .5s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.back-btn {
+    border: 1px solid #a77be4;
+    color: #e6caff;
+    background: rgba(130, 82, 183, .2);
+    border-radius: 30px;
+    padding: 10px 18px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.content-box {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 30px;
+    background: rgba(151, 108, 200, .12);
+    border: 1px solid rgba(207, 171, 255, .3);
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    line-height: 1.9;
+    color: #eadcf8;
+}
+
+.content-box h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #e8c5ff;
+    margin-bottom: 15px;
+}
+
+.content-box p { margin: 12px 0; }
+
+/* LETTERS */
+
+.envelope {
+    padding: 20px;
+    border: 1px solid #b88ae9;
+    border-radius: 15px;
+    background: rgba(150, 99, 208, .15);
+    margin: 12px 0;
+    cursor: pointer;
+    color: #f1dfff;
+    transition: .3s;
+}
+
+.envelope:hover { background: rgba(170, 115, 230, .28); }
+
+.letter-content {
+    display: none;
+    padding: 15px;
+    line-height: 1.9;
+    color: #e7d4fa;
+}
+
+.letter-content.show { display: block; }
+
+/* REASONS */
+
+.reason {
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    background: rgba(190, 147, 245, .12);
+    color: #efdfff;
+    text-align: left;
+}
+
+/* FLOWERS */
+
+.bouquet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.flower-card {
+    border: 1px solid rgba(217, 176, 255, .3);
+    background: rgba(146, 97, 202, .17);
+    padding: 20px 8px;
+    border-radius: 15px;
+    color: #eedcff;
+    cursor: pointer;
+}
+
+.flower-card span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+/* QUOTES */
+
+.quote {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    color: #e9c8ff;
+    line-height: 1.6;
+}
+
+.quote-change {
+    background: #8051bd;
+    color: white;
+    border: 0;
+    border-radius: 25px;
+    padding: 12px 22px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* SURPRISE */
+
+.gift {
+    font-size: 95px;
+    cursor: pointer;
+    display: inline-block;
+    transition: .4s;
+}
+
+.gift:hover { transform: scale(1.15) rotate(10deg); }
+
+#surpriseMessage {
+    display: none;
+    margin-top: 20px;
+    color: #f3d7ff;
+}
+
+#surpriseMessage.show { display: block; }
+
+/* MEMORIES */
+
+.memory-placeholder {
+    padding: 25px;
+    margin: 10px 0;
+    border: 1px dashed #b58ce9;
+    border-radius: 14px;
+    color: #d7c1ed;
+}
+
+/* FOOTER */
+
+footer {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 35px 15px;
+    color: #c9b1e8;
+    font-size: 12px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    z-index: 4;
+    color: #d9a6ff;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+    .card { min-height: 145px; }
+    .moon { width: 55px; height: 55px; right: 8%; }
+    .moon::after { width: 52px; height: 52px; }
+    .bouquet { grid-template-columns: repeat(2, 1fr); }
+    .content-box { padding: 20px; }
+}
+
+@media(max-width: 360px) {
+    .card-grid { gap: 9px; }
+    .card { padding: 18px 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div class="moon"></div>
+
+<div class="mountains">
+    <div class="mountain m1"></div>
+    <div class="mountain m2"></div>
+    <div class="mountain m3"></div>
+    <div class="mountain m4"></div>
+</div>
+
+<header>
+    <p class="top-label">✦ A WORLD CREATED JUST FOR YOU ✦</p>
+
+    <h1>Kainat's Universe</h1>
+
+    <p class="subtitle">
+        Somewhere between the stars and the flowers...
+    </p>
+
+    <h2 class="main-name">♥ KAINAT ♥</h2>
+
+    <p class="intro">
+        Welcome to your own little magical universe. 💜
+    </p>
+</header>
+
+<!-- MUSIC PLAYER -->
+
+<div class="music-player">
+    <div class="song-info">
+        <strong>🎵 Blue Mountain</strong>
+        <small>Cheema Y · Gur Sidhu</small>
+        <p id="musicStatus">Press play to listen 💜</p>
+    </div>
+
+    <button class="music-btn" id="musicButton" onclick="toggleMusic()">
+        ▶
+    </button>
+</div>
+
+<div id="youtubePlayer"></div>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+    <h2 class="section-heading">Explore My Universe</h2>
+
+    <p class="section-description">
+        Every little corner has something special for you ✨
+    </p>
+
+    <div class="card-grid">
+
+        <div class="card" onclick="openPage('letters')">
+            <span class="card-icon">💌</span>
+            <h3>Love Letters</h3>
+            <p>Some words straight from the heart.</p>
+        </div>
+
+        <div class="card" onclick="openPage('reasons')">
+            <span class="card-icon">💜</span>
+            <h3>Why You're Special</h3>
+            <p>Little reasons that make you wonderful.</p>
+        </div>
+
+        <div class="card" onclick="openPage('memories')">
+            <span class="card-icon">📸</span>
+            <h3>Our Memories</h3>
+            <p>A little place for beautiful moments.</p>
+        </div>
+
+        <div class="card" onclick="openPage('flowers')">
+            <span class="card-icon">🌷</span>
+            <h3>Flowers For You</h3>
+            <p>Choose a flower and reveal its message.</p>
+        </div>
+
+        <div class="card" onclick="openPage('universe')">
+            <span class="card-icon">🌙</span>
+            <h3>Our Universe</h3>
+            <p>A thousand stars, one special person.</p>
+        </div>
+
+        <div class="card" onclick="openPage('quotes')">
+            <span class="card-icon">📝</span>
+            <h3>Love Quotes</h3>
+            <p>Beautiful little thoughts for you.</p>
+        </div>
+
+        <div class="card" onclick="openPage('surprise')">
+            <span class="card-icon">🎁</span>
+            <h3>Secret Surprise</h3>
+            <p>There's something waiting for you.</p>
+        </div>
+
+        <div class="card" onclick="openPage('garden')">
+            <span class="card-icon">🦋</span>
+            <h3>Magic Garden</h3>
+            <p>A garden where everything blooms.</p>
+        </div>
+
+        <div class="card" onclick="openPage('final')">
+            <span class="card-icon">❤️</span>
+            <h3>One Last Thing</h3>
+            <p>A message just for Kainat.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOVE LETTERS -->
+
+<section class="page" id="letters">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>Letters For You 💌</h2>
+        <p>Some things are better expressed through words.</p>
+
+        <div class="envelope" onclick="toggleLetter(1)">
+            💌 Letter One — A little reminder
+            <div class="letter-content" id="letter1">
+                Kainat, never forget how special you are.
+                You deserve happiness, peace, beautiful moments
+                and all the wonderful things life has to offer.
+                Keep smiling. The world looks brighter that way. 💜
+            </div>
+        </div>
+
+        <div class="envelope" onclick="toggleLetter(2)">
+            💌 Letter Two — My favourite person
+            <div class="letter-content" id="letter2">
+                Out of all the beautiful things in this world,
+                some people make everything feel a little more
+                meaningful. You're one of those people, Kainat.
+                I hope you always know that.
+            </div>
+        </div>
+
+        <div class="envelope" onclick="toggleLetter(3)">
+            💌 Letter Three — A wish
+            <div class="letter-content" id="letter3">
+                If I could wish for something, I'd wish for your
+                happiness, your success, your peace and a million
+                reasons for you to smile. You deserve it all. ❤️
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REASONS -->
+
+<section class="page" id="reasons">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>Why You're Special 💜</h2>
+
+        <div class="reason">🌸 Your smile makes ordinary days beautiful.</div>
+        <div class="reason">✨ You deserve every good thing life has to offer.</div>
+        <div class="reason">🌙 You make the world feel a little less ordinary.</div>
+        <div class="reason">🦋 Your presence brings a special kind of happiness.</div>
+        <div class="reason">💗 You are one of a kind.</div>
+        <div class="reason">🌷 You deserve endless love and kindness.</div>
+        <div class="reason">⭐ Because being YOU is already special.</div>
+    </div>
+</section>
+
+<!-- MEMORIES -->
+
+<section class="page" id="memories">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>Our Memories 📸</h2>
+        <p>A little gallery waiting for beautiful moments.</p>
+
+        <div class="memory-placeholder">
+            🌸 Your favourite photo can go here.
+            <br><small>Replace this box with your own picture.</small>
+        </div>
+
+        <div class="memory-placeholder">
+            💜 Another special moment.
+            <br><small>Add your favourite memories here.</small>
+        </div>
+
+        <div class="memory-placeholder">
+            🌙 More memories to come...
+        </div>
+    </div>
+</section>
+
+<!-- FLOWERS -->
+
+<section class="page" id="flowers">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>A Bouquet For You 🌷</h2>
+        <p>Choose any flower to reveal its little message.</p>
+
+        <div class="bouquet">
+
+            <button class="flower-card" onclick="flowerMessage('🌹 A rose for someone truly special.')">
+                <span>🌹</span> Rose
+            </button>
+
+            <button class="flower-card" onclick="flowerMessage('🌷 May your days always bloom with happiness.')">
+                <span>🌷</span> Tulip
+            </button>
+
+            <button class="flower-card" onclick="flowerMessage('🌻 Keep shining like the sunshine.')">
+                <span>🌻</span> Sunflower
+            </button>
+
+            <button class="flower-card" onclick="flowerMessage('🌸 You bring beauty into this world.')">
+                <span>🌸</span> Cherry Blossom
+            </button>
+
+            <button class="flower-card" onclick="flowerMessage('🪻 May your dreams always blossom.')">
+                <span>🪻</span> Lavender
+            </button>
+
+            <button class="flower-card" onclick="flowerMessage('💐 A whole bouquet for you, Kainat!')">
+                <span>💐</span> Bouquet
+            </button>
+
+        </div>
+
+        <p id="flowerMessage" style="margin-top:25px;color:#e9c5ff;">
+            Your flower message will appear here. 💜
+        </p>
+    </div>
+</section>
+
+<!-- UNIVERSE -->
+
+<section class="page" id="universe">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>Our Universe 🌙</h2>
+
+        <p>
+            Look at the stars. Every single one of them
+            is a reminder that even in an endless universe,
+            some things are truly special.
+        </p>
+
+        <p style="font-size:45px;margin:25px;">
+            ✨ ⭐ 🌙 ⭐ ✨
+        </p>
+
+        <p>
+            If the universe had a favourite star,
+            mine would be named Kainat. 💜
+        </p>
+    </div>
+</section>
+
+<!-- QUOTES -->
+
+<section class="page" id="quotes">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>Little Words For You 📝</h2>
+
+        <p class="quote" id="quoteText">
+            "In a sky full of stars, you are my favourite constellation."
+        </p>
+
+        <button class="quote-change" onclick="newQuote()">
+            Another quote ✨
+        </button>
+    </div>
+</section>
+
+<!-- SURPRISE -->
+
+<section class="page" id="surprise">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>A Little Surprise 🎁</h2>
+
+        <p>Something is waiting just for you...</p>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <p id="surpriseMessage">
+            Surprise, Kainat! 💜
+
+            <br><br>
+
+            You are a beautiful part of this world.
+            Never stop smiling, dreaming and being yourself.
+
+            <br><br>
+
+            Sending you a thousand flowers and a million stars. 🌸✨
+        </p>
+    </div>
+</section>
+
+<!-- GARDEN -->
+
+<section class="page" id="garden">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>Magic Garden 🦋</h2>
+        <p>Welcome to a garden where everything blooms for you.</p>
+
+        <div style="font-size:65px;margin:30px 0;">
+            🌷 🌹 🌸 🪻 🌺
+        </div>
+
+        <p>
+            Every flower has a story.
+            Every petal carries a little wish.
+            And every wish is for your happiness.
+        </p>
+    </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section class="page" id="final">
+    <button class="back-btn" onclick="goHome()">← Back home</button>
+
+    <div class="content-box">
+        <h2>One Last Thing ❤️</h2>
+
+        <p style="font-size:20px;">
+            Dear Kainat,
+        </p>
+
+        <p>
+            I made this little universe with one thought:
+            to create something beautiful that might make
+            you smile.
+        </p>
+
+        <p>
+            The flowers, the stars, the moon and all these
+            little details are here to remind you that
+            you deserve beautiful things.
+        </p>
+
+        <p style="font-size:25px;color:#e7bdff;">
+            Stay magical. Stay wonderful. Stay YOU.
+        </p>
+
+        <p style="font-family:'Great Vibes';font-size:35px;">
+            With love, always. 💜
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    ✦ Made with love for Kainat ✦
+    <br><br>
+    Somewhere under the same moon. 💜
+</footer>
+
+<script>
+
+// STAR GENERATOR
+
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 110; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.textContent = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = (5 + Math.random() * 12) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    sky.appendChild(star);
+}
+
+// NAVIGATION
+
+function openPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function goHome() {
+    openPage("home");
+}
+
+// LETTERS
+
+function toggleLetter(number) {
+    document.getElementById("letter" + number)
+        .classList.toggle("show");
+}
+
+// FLOWER MESSAGES
+
+function flowerMessage(message) {
+    document.getElementById("flowerMessage").textContent = message;
+}
+
+// QUOTES
+
+const quotes = [
+    "In a sky full of stars, you are my favourite constellation.",
+    "If flowers could speak, they would tell you how beautiful you are.",
+    "You are a little bit of magic in an ordinary world.",
+    "Some souls make life feel like a beautiful dream.",
+    "The moon has the night, and the stars have the sky. My favourite view is your smile.",
+    "If happiness had a name, it would remind me of you.",
+    "May your life be as beautiful as the flowers in this garden.",
+    "Even a thousand stars cannot outshine a beautiful soul.",
+    "You deserve a universe full of happiness.",
+    "Some people are poetry without even trying. 💜"
+];
+
+let quoteIndex = 0;
+
+function newQuote() {
+    quoteIndex = (quoteIndex + 1) % quotes.length;
+
+    const element = document.getElementById("quoteText");
+
+    element.style.opacity = 0;
+
+    setTimeout(() => {
+        element.textContent = '"' + quotes[quoteIndex] + '"';
+        element.style.opacity = 1;
+    }, 300);
+}
+
+// SURPRISE GIFT
+
+function openGift() {
+    document.getElementById("surpriseMessage")
+        .classList.toggle("show");
+}
+
+// FLOATING HEARTS
+
+function createHeart() {
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+    heart.textContent = Math.random() > .5 ? "♡" : "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 800);
+
+// YOUTUBE MUSIC PLAYER
+
+let player;
+let playerReady = false;
+let playing = false;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player("youtubePlayer", {
+        height: "1",
+        width: "1",
+        videoId: "7DQZ3SzaDr4",
+        playerVars: {
+            playsinline: 1,
+            controls: 1,
+            rel: 0
+        },
+        events: {
+            onReady: function() {
+                playerReady = true;
+            },
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    playing = true;
+                    document.getElementById("musicButton").textContent = "Ⅱ";
+                    document.getElementById("musicStatus").textContent = "Now playing 💜";
+                }
+
+                if (
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED
+                ) {
+                    playing = false;
+                    document.getElementById("musicButton").textContent = "▶";
+                    document.getElementById("musicStatus").textContent = "Music paused";
+                }
+            }
+        }
+    });
+}
+
+function toggleMusic() {
+    if (!playerReady) {
+        document.getElementById("musicStatus").textContent =
+            "Loading music... try again in a moment";
+        return;
+    }
+
+    if (playing) {
+        player.pauseVideo();
+    } else {
+        player.playVideo();
+    }
+}
+
+// LOAD YOUTUBE API
+
+const youtubeScript = document.createElement("script");
+youtubeScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(youtubeScript);
+
+</script>
+
+</body>
+</html>
